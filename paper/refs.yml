@@ -7,7 +7,7 @@
 
 li2023pope:
   type: Article
-  title: "Evaluating Object Hallucination in Large Vision-Language Models"
+  title: "Evaluating object hallucination in large vision-language models"
   author:
     - "Li, Yifan"
     - "Du, Yifan"
@@ -25,7 +25,7 @@ li2023pope:
 
 wang2023amber:
   type: Article
-  title: "AMBER: An LLM-free Multi-dimensional Benchmark for MLLMs Hallucination Evaluation"
+  title: "AMBER: An LLM-free multi-dimensional benchmark for MLLMs hallucination evaluation"
   author:
     - "Wang, Junyang"
     - "Wang, Yuhang"
@@ -45,7 +45,7 @@ wang2023amber:
 
 guan2024hallusionbench:
   type: Article
-  title: "HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models"
+  title: "HallusionBench: An advanced diagnostic suite for entangled language hallucination and visual illusion in large vision-language models"
   author:
     - "Guan, Tianrui"
     - "Liu, Fuxiao"
@@ -69,7 +69,7 @@ guan2024hallusionbench:
 
 bai2024survey:
   type: Article
-  title: "Hallucination of Multimodal Large Language Models: A Survey"
+  title: "Hallucination of multimodal large language models: A survey"
   author:
     - "Bai, Zechen"
     - "Wang, Pichao"
@@ -85,7 +85,7 @@ bai2024survey:
 
 tamarapalli2025countqa:
   type: Article
-  title: "CountQA: How Well Do MLLMs Count in the Wild?"
+  title: "CountQA: How well do MLLMs count in the wild?"
   author:
     - "Tamarapalli, Jayant Sravan"
     - "Grover, Rynaa"
@@ -98,7 +98,7 @@ tamarapalli2025countqa:
 
 fuzesseery2025counting:
   type: Article
-  title: "Object Counting with GPT-4o and GPT-5: A Comparative Study"
+  title: "Object counting with GPT-4o and GPT-5: A comparative study"
   author:
     - "Füzesséry, Richard"
     - "Saleh, Kaziwa"
@@ -114,7 +114,7 @@ fuzesseery2025counting:
 
 zhang2024classification:
   type: Article
-  title: "Why are Visually-Grounded Language Models Bad at Image Classification?"
+  title: "Why are visually-grounded language models bad at image classification?"
   author:
     - "Zhang, Yuhui"
     - "Unell, Alyssa"
@@ -133,7 +133,7 @@ zhang2024classification:
 
 liu2024mmbench:
   type: Article
-  title: "MMBench: Is Your Multi-modal Model an All-around Player?"
+  title: "MMBench: Is your multi-modal model an all-around player?"
   author:
     - "Liu, Yuan"
     - "Duan, Haodong"
@@ -157,7 +157,7 @@ liu2024mmbench:
 
 schmalfuss2025parc:
   type: Article
-  title: "PARC: A Quantitative Framework Uncovering the Symmetries within Vision Language Models"
+  title: "PARC: A quantitative framework uncovering the symmetries within vision language models"
   author:
     - "Schmalfuss, Jenny"
     - "Chang, Nadine"
@@ -175,7 +175,7 @@ schmalfuss2025parc:
 
 ismithdeen2025promptception:
   type: Article
-  title: "Promptception: How Sensitive Are Large Multimodal Models to Prompts?"
+  title: "Promptception: How sensitive are large multimodal models to prompts?"
   author:
     - "Ismithdeen, Mohamed Insaf"
     - "Khattak, Muhammad Uzair"
@@ -190,7 +190,7 @@ ismithdeen2025promptception:
 
 levine2023calibration:
   type: Article
-  title: "Enabling Calibration In The Zero-Shot Inference of Large Vision-Language Models"
+  title: "Enabling calibration in the zero-shot inference of large vision-language models"
   author:
     - "LeVine, Will"
     - "Pikus, Benjamin"
@@ -206,7 +206,7 @@ levine2023calibration:
 
 groot2024overconfidence:
   type: Article
-  title: "Overconfidence is Key: Verbalized Uncertainty Evaluation in Large Language and Vision-Language Models"
+  title: "Overconfidence is key: Verbalized uncertainty evaluation in large language and vision-language models"
   author:
     - "Groot, Tobias"
     - "Valdenegro-Toro, Matias"
@@ -220,7 +220,7 @@ groot2024overconfidence:
 
 ding2025knowledge:
   type: Article
-  title: "Do LVLMs Know What They Know? A Systematic Study of Knowledge Boundary Perception in LVLMs"
+  title: "Do LVLMs know what they know? A systematic study of knowledge boundary perception in LVLMs"
   author:
     - "Ding, Zhikai"
     - "Ni, Shiyu"
@@ -235,7 +235,7 @@ ding2025knowledge:
 
 liu2023groundingdino:
   type: Article
-  title: "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection"
+  title: "Grounding DINO: Marrying DINO with grounded pre-training for open-set object detection"
   author:
     - "Liu, Shilong"
     - "Zeng, Zhaoyang"
@@ -259,7 +259,7 @@ liu2023groundingdino:
 
 cheng2024yoloworld:
   type: Article
-  title: "YOLO-World: Real-Time Open-Vocabulary Object Detection"
+  title: "YOLO-World: Real-time open-vocabulary object detection"
   author:
     - "Cheng, Tianheng"
     - "Song, Lin"
@@ -277,7 +277,7 @@ cheng2024yoloworld:
 
 minderer2023owlv2:
   type: Article
-  title: "Scaling Open-Vocabulary Object Detection"
+  title: "Scaling open-vocabulary object detection"
   author:
     - "Minderer, Matthias"
     - "Gritsenko, Alexey"
@@ -292,7 +292,7 @@ minderer2023owlv2:
 
 jiang2025rexomni:
   type: Article
-  title: "Detect Anything via Next Point Prediction"
+  title: "Detect anything via next point prediction"
   author:
     - "Jiang, Qing"
     - "Huo, Junan"
@@ -310,7 +310,7 @@ jiang2025rexomni:
 
 robicheaux2025rf100vl:
   type: Article
-  title: "Roboflow100-VL: A Multi-Domain Object Detection Benchmark for Vision-Language Models"
+  title: "Roboflow100-VL: A multi-domain object detection benchmark for vision-language models"
   author:
     - "Robicheaux, Peter"
     - "Popov, Matvei"
@@ -329,7 +329,7 @@ robicheaux2025rf100vl:
 
 ramachandran2026gpt4o:
   type: Article
-  title: "How Well Does GPT-4o Understand Vision? Evaluating Multimodal Foundation Models on Standard Computer Vision Tasks"
+  title: "How well does GPT-4o understand vision? Evaluating multimodal foundation models on standard computer vision tasks"
   author:
     - "Ramachandran, Rahul"
     - "Garjani, Ali"
@@ -347,7 +347,7 @@ ramachandran2026gpt4o:
 
 wu2024dettoolchain:
   type: Article
-  title: "DetToolChain: A New Prompting Paradigm to Unleash Detection Ability of MLLM"
+  title: "DetToolChain: A new prompting paradigm to unleash detection ability of MLLM"
   author:
     - "Wu, Yixuan"
     - "Wang, Yizhou"
@@ -367,7 +367,7 @@ wu2024dettoolchain:
 
 qwen3vl2025:
   type: Article
-  title: "Qwen3-VL Technical Report"
+  title: "Qwen3-VL technical report"
   author:
     - name: Qwen Team
   date: 2025
@@ -377,7 +377,7 @@ qwen3vl2025:
 
 li2025groundingme:
   type: Article
-  title: "GroundingME: Exposing the Visual Grounding Gap in MLLMs through Multi-Dimensional Evaluation"
+  title: "GroundingME: Exposing the visual grounding gap in MLLMs through multi-dimensional evaluation"
   author:
     - "Li, Rang"
     - "Li, Lei"
@@ -399,7 +399,7 @@ li2025groundingme:
 
 schulter2023omnilabel:
   type: Article
-  title: "OmniLabel: A Challenging Benchmark for Language-Based Object Detection"
+  title: "OmniLabel: A challenging benchmark for language-based object detection"
   author:
     - "Schulter, Samuel"
     - "G, Vijay Kumar B"
@@ -418,7 +418,7 @@ schulter2023omnilabel:
 
 amini2024countgd:
   type: Article
-  title: "CountGD: Multi-Modal Open-World Counting"
+  title: "CountGD: Multi-modal open-world counting"
   author:
     - "Amini-Naieni, Niki"
     - "Han, Tengda"
@@ -433,7 +433,7 @@ amini2024countgd:
 
 amini2025countgdpp:
   type: Article
-  title: "CountGD++: Generalized Prompting for Open-World Counting"
+  title: "CountGD++: Generalized prompting for open-world counting"
   author:
     - "Amini-Naieni, Niki"
     - "Zisserman, Andrew"
@@ -447,7 +447,7 @@ amini2025countgdpp:
 
 qharabagh2024lvlmcount:
   type: Article
-  title: "LVLM-COUNT: Enhancing the Counting Ability of Large Vision-Language Models"
+  title: "LVLM-COUNT: Enhancing the counting ability of large vision-language models"
   author:
     - "Qharabagh, Muhammad Fetrat"
     - "Ghofrani, Mohammadreza"
@@ -462,7 +462,7 @@ qharabagh2024lvlmcount:
 
 rong2026unicbench:
   type: Article
-  title: "UNICBench: UNIfied Counting Benchmark for MLLM"
+  title: "UNICBench: UNIfied counting benchmark for MLLM"
   author:
     - "Rong, Chenggang"
     - "Han, Tao"
@@ -482,7 +482,7 @@ rong2026unicbench:
 
 tschannen2025siglip2:
   type: Article
-  title: "SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features"
+  title: "SigLIP 2: Multilingual vision-language encoders with improved semantic understanding, localization, and dense features"
   author:
     - "Tschannen, Michael"
     - "Gritsenko, Alexey"
@@ -505,7 +505,7 @@ tschannen2025siglip2:
 
 villa2023merlim:
   type: Article
-  title: "Behind the Magic, MERLIM: Multi-modal Evaluation Benchmark for Large Image-Language Models"
+  title: "Behind the magic, MERLIM: Multi-modal evaluation benchmark for large image-language models"
   author:
     - "Villa, Andrés"
     - "Alcázar, Juan Carlos León"
@@ -521,7 +521,7 @@ villa2023merlim:
 
 saxena2026robustbench:
   type: Article
-  title: "VLM-RobustBench: A Comprehensive Benchmark for Robustness of Vision-Language Models"
+  title: "VLM-RobustBench: A comprehensive benchmark for robustness of vision-language models"
   author:
     - "Saxena, Rohit"
     - "Suglia, Alessandro"
@@ -533,7 +533,7 @@ saxena2026robustbench:
 
 lan2026seeing:
   type: Article
-  title: "Seeing without Looking: Do Vision-Language Benchmarks Really Test Vision?"
+  title: "Seeing without looking: Do vision-language benchmarks really test vision?"
   author:
     - "Lan, Zixuan"
     - "Sun, Luzhe"
@@ -549,7 +549,7 @@ lan2026seeing:
 
 liu2024survey:
   type: Article
-  title: "A Survey on Hallucination in Large Vision-Language Models"
+  title: "A survey on hallucination in large vision-language models"
   author:
     - "Liu, Hanchao"
     - "Xue, Wenyuan"
@@ -567,7 +567,7 @@ liu2024survey:
 
 deitke2025molmo:
   type: Article
-  title: "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models"
+  title: "Molmo and PixMo: Open weights and open data for state-of-the-art vision-language models"
   author:
     - "Deitke, Matt"
     - "Clark, Christopher"
@@ -629,7 +629,7 @@ deitke2025molmo:
 
 peng2023kosmos2:
   type: Article
-  title: "Kosmos-2: Grounding Multimodal Large Language Models to the World"
+  title: "Kosmos-2: Grounding multimodal large language models to the world"
   author:
     - "Peng, Zhiliang"
     - "Wang, Wenhui"
@@ -648,7 +648,7 @@ peng2023kosmos2:
 
 bai2025qwen25vl:
   type: Article
-  title: "Qwen2.5-VL Technical Report"
+  title: "Qwen2.5-VL technical report"
   author:
     - "Bai, Shuai"
     - "Chen, Keqin"
@@ -684,7 +684,7 @@ bai2025qwen25vl:
 
 sapkota2025review:
   type: Article
-  title: "Object Detection with Multimodal Large Vision-Language Models: An In-depth Review"
+  title: "Object detection with multimodal large vision-language models: An in-depth review"
   author:
     - "Sapkota, Ranjan"
     - "Karkee, Manoj"
@@ -698,7 +698,7 @@ sapkota2025review:
 
 fu2025llmdet:
   type: Article
-  title: "LLMDet: Learning Strong Open-Vocabulary Object Detectors under the Supervision of Large Language Models"
+  title: "LLMDet: Learning strong open-vocabulary object detectors under the supervision of large language models"
   author:
     - "Fu, Shenghao"
     - "Yang, Qize"
@@ -718,7 +718,7 @@ fu2025llmdet:
 
 jiang2023clipcount:
   type: Article
-  title: "CLIP-Count: Towards Text-Guided Zero-Shot Object Counting"
+  title: "CLIP-Count: Towards text-guided zero-shot object counting"
   author:
     - "Jiang, Ruixiang"
     - "Liu, Lingbo"
@@ -743,7 +743,7 @@ qwen38card:
 
 deng2026holocount:
   type: Article
-  title: "HoloCount: A Holistic Visual Counting Benchmark for MLLMs"
+  title: "HoloCount: A holistic visual counting benchmark for MLLMs"
   author:
     - "Deng, Jinhong"
     - "Qiao, Limeng"
@@ -755,7 +755,7 @@ deng2026holocount:
 
 wang2026pvfh:
   type: Article
-  title: "PVFH-Bench: Benchmarking Premise-Induced Visual Fixation Hallucinations in Vision-Language Models"
+  title: "PVFH-Bench: Benchmarking premise-induced visual fixation hallucinations in vision-language models"
   author:
     - "Wang, Xinhao"
     - "Cui, Junbo"
@@ -771,7 +771,7 @@ wang2026pvfh:
 
 chhipa2024ovrobust:
   type: Article
-  title: "Open-Vocabulary Object Detectors: Robustness Challenges under Distribution Shifts"
+  title: "Open-vocabulary object detectors: Robustness challenges under distribution shifts"
   author:
     - "Chhipa, Prakash Chandra"
     - "De, Kanjar"
@@ -785,7 +785,7 @@ chhipa2024ovrobust:
 
 lin2014coco:
   type: Article
-  title: "Microsoft COCO: Common Objects in Context"
+  title: "Microsoft COCO: Common objects in context"
   author:
     - "Lin, Tsung-Yi"
     - "Maire, Michael"
@@ -803,7 +803,7 @@ lin2014coco:
 
 neuhaus2025repope:
   type: Article
-  title: "RePOPE: Impact of Annotation Errors on the POPE Benchmark"
+  title: "RePOPE: Impact of annotation errors on the POPE benchmark"
   author:
     - "Neuhaus, Yannic"
     - "Hein, Matthias"
@@ -814,7 +814,7 @@ neuhaus2025repope:
 
 penquitt2026incomplete:
   type: Article
-  title: "Object Detection Benchmarks are Incomplete: The Role of Label Errors and Annotation Uncertainty"
+  title: "Object detection benchmarks are incomplete: The role of label errors and annotation uncertainty"
   author:
     - "Penquitt, Sarina"
     - "Klees, Jonathan"
