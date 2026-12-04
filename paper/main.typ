@@ -95,15 +95,40 @@ These properties apply to both types of models that we compare, even though VLMs
 == Vision-Language Models
 A VLM takes an image and a text prompt as input and writes a text answer. Most current models do this by connecting a vision encoder to a large language model (LLM): the encoder turns the image into a sequence of visual tokens, and the LLM reads these tokens together with the prompt before it generates the answer one token at a time. Open models such as Qwen2.5-VL, Qwen3-VL, and Molmo follow this design @bai2025qwen25vl @qwen3vl2025 @deitke2025molmo. Since the answer is plain text, the same model can handle many tasks without any change, whether the question asks if an object is present, what class it belongs to, or how many instances there are.
 
-Localization fits less naturally in this setting, because a position in the image has to be written as text. Kosmos-2 was one of the first models to address this, by linking words in its answer to special location tokens @peng2023kosmos2. More recent models are trained to write box or point coordinates directly in their answer @bai2025qwen25vl @qwen3vl2025, and Molmo learns to point at objects from 2D pointing data @deitke2025molmo. Rex-Omni goes one step further and treats the whole detection task as the prediction of coordinates, one token after the other @jiang2025rexomni. For the user, however, a box from a VLM remains a piece of text. It must follow the expected format so that it can be parsed and mapped back to image pixels, which is not trivial because the coordinate format differs between model families. In addition, a VLM does not attach a confidence score to each box as a detector does, which makes its output harder to filter and to evaluate.
-
-== Open-Vocabulary Object Detection
-A classic object detector is trained on a fixed list of classes and cannot find anything outside this list. Open-vocabulary detectors remove this limit by taking class names or short phrases as text input, so that they can also search for categories that were not in their training labels. Grounding DINO, for example, extends the DINO transformer detector with grounded pre-training on image-text data, and it fuses text and image features to find the objects named in the prompt @liu2023groundingdino. YOLO-World follows a similar idea but builds on the fast YOLO detectors, which makes it suitable for real-time use @cheng2024yoloworld (@fig:yolo-world). Other work improves these detectors by scaling the training data through self-training on web images @minderer2023owlv2 or by using an LLM to supervise the training @fu2025llmdet.
+Localization fits less naturally in this setting, because a position in the image has to be written as text. Kosmos-2 was one of the first models to address this, by linking words in its answer to special location tokens @peng2023kosmos2. More recent models are trained to write box or point coordinates directly in their answer @bai2025qwen25vl @qwen3vl2025, and Molmo learns to point at objects from 2D pointing data @deitke2025molmo. Rex-Omni goes one step further and treats the whole detection task as the prediction of coordinates, one token after the other @jiang2025rexomni. For the user, however, a box from a VLM remains a piece of text (@fig:example). It must follow the expected format so that it can be parsed and mapped back to image pixels, which is not trivial because the coordinate format differs between model families. In addition, a VLM does not attach a confidence score to each box as a detector does, which makes its output harder to filter and to evaluate.
 
 #figure(
-  image("figures/yolo_world.png", width: 100%),
-  caption: [Overall architecture of YOLO-World from @cheng2024yoloworld.],
-) <fig:yolo-world>
+  [
+    #image("figures/vlm_example.png", width: 100%)
+    #v(-4pt)
+    #{
+      set text(size: 7.5pt)
+      let key(c, s) = box(rect(width: 7pt, height: 5pt, fill: c, stroke: none)) + " " + s
+      align(center, (key(rgb(40, 170, 60), [COCO]), key(cols.at(0), [VLM]), key(cols.at(1), [YOLO-World])).join(h(10pt)))
+    }
+    #v(-2pt)
+    #{
+      set text(size: 7pt)
+      table(
+        columns: (auto, 1fr, 1fr),
+        align: left,
+        stroke: none,
+        inset: (x: 3pt, y: 1.5pt),
+        table.hline(stroke: 0.8pt),
+        [*Prompt*], [*backpack* (2, present)], [*baseball glove* (absent)],
+        table.hline(stroke: 0.4pt),
+        [Is there…?], [`Yes`], [`No`],
+        [Locate every…], [two `bbox_2d` items], [`[{"bbox_2d": [510, 597, 545, 650], …}]`],
+        [How many…?], [`2`], [`0`],
+        table.hline(stroke: 0.8pt),
+      )
+    }
+  ],
+  caption: [Raw answers of the VLM (Qwen3.8-27B) to the three prompts of @sec:methods for two classes of one test image, and the boxes drawn from them. The VLM finds both backpacks, where YOLO-World keeps a single box. For the absent baseball glove, it answers "No" and "0" but still returns a box, on the hand that holds the racket. The VLM boxes are written on a 0 to 999 grid, inside a JSON block, and carry no score.],
+) <fig:example>
+
+== Open-Vocabulary Object Detection
+A classic object detector is trained on a fixed list of classes and cannot find anything outside this list. Open-vocabulary detectors remove this limit by taking class names or short phrases as text input, so that they can also search for categories that were not in their training labels. Grounding DINO, for example, extends the DINO transformer detector with grounded pre-training on image-text data, and it fuses text and image features to find the objects named in the prompt @liu2023groundingdino. YOLO-World follows a similar idea but builds on the fast YOLO detectors, which makes it suitable for real-time use @cheng2024yoloworld. Other work improves these detectors by scaling the training data through self-training on web images @minderer2023owlv2 or by using an LLM to supervise the training @fu2025llmdet.
 
 Given an image and a prompt, these detectors return a list of boxes, each with its coordinates, a label taken from the prompt, and a confidence score. The user then keeps only the boxes whose score is above a threshold. This threshold sets a trade-off: a high value misses more objects, whereas a low value adds more false detections. The kept boxes also answer the other extraction tasks, since an object is present when at least one box remains and the count is simply the number of boxes. In contrast to VLMs, these detectors cannot answer general questions, but their output always has the same format and is easy to evaluate.
 
@@ -158,7 +183,6 @@ Specialist counters give a reference. CountGD repurposes Grounding DINO to count
 == Synthesis
 The evidence is uneven across tasks (@tab:evidence). Counting is the most studied, and its studies agree that VLMs degrade as the number of objects grows. Presence rests on older benchmarks, and recent work questions what a high yes/no score proves @lan2026seeing. Studies that compare a VLM with a specialist exist for localization and counting, and in most of them the specialist is better, but we found none for presence. For localization, comparisons with detectors are the most numerous, but the independent ones use closed or older models, so recent open models remain untested. Few studies test recent open VLMs against a specialist on the same real photographs @robicheaux2025rf100vl @jiang2025rexomni @amini2025countgdpp, and we found none that measures prompt robustness on presence answers or counts, or reports the confidence of generated boxes. Our experiment addresses the first of these gaps, for one recent open VLM.
 
-
 #figure(
   {
     set text(size: 7.5pt)
@@ -181,7 +205,6 @@ The evidence is uneven across tasks (@tab:evidence). Counting is the most studie
 
 = Methods <sec:methods>
 We compare one VLM with one specialized model on each of the three tasks of @sec:background, using existing benchmark images and one run. Both models receive the same image and the same class name (@fig:protocol). Thresholds are set on a tuning part of the images and never on the test part.
-
 
 #figure(
   {
