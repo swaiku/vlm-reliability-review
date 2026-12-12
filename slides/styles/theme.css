@@ -1,0 +1,276 @@
+/*
+  Le thème « Viseur » : l'écran d'un appareil photo, de nuit.
+  Fond nuit, texte clair, et quatre couleurs qui ont chacune un sens :
+    --focus  jaune autofocus : l'emphase du titre et le « vous êtes ici »
+    --vlm    orange : le VLM (comme dans la figure du paper)
+    --spec   bleu : le modèle spécialisé
+    --truth  vert : la vérité terrain (annotations COCO)
+  Aucune autre couleur. THEME.md explique comment écrire une slide.
+*/
+
+:root {
+  --night: #0f1218;
+  --night-2: #131720;
+  --panel: #181c25;
+  --panel-2: #1f2430;
+  --line: rgba(236, 235, 230, 0.12);
+  --line-2: rgba(236, 235, 230, 0.22);
+  --text: #ecebe6;
+  --dim: #a7abb3;
+  --faint: #737883;
+
+  --focus: #f2cf3c;
+  --focus-soft: rgba(242, 207, 60, 0.14);
+  --vlm: #ff8a4c;
+  --vlm-soft: rgba(255, 138, 76, 0.14);
+  --spec: #5aaeea;
+  --spec-soft: rgba(90, 174, 234, 0.14);
+  --truth: #49d17d;
+  --truth-soft: rgba(73, 209, 125, 0.14);
+
+  --serif: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --fs-cover: 72px;
+  --fs-head: 46px;
+  --fs-lede: 23px;
+  --fs-text: 20px;
+  --fs-label: 17px;
+  --fs-small: 14px;
+  --fs-eyebrow: 12.5px;
+
+  --mx: 80px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Le fond : la nuit, un léger vignettage et une trame de points de visée. */
+.slidev-layout {
+  font-family: var(--sans);
+  font-size: var(--fs-text);
+  line-height: 1.4;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255, 255, 255, 0.035), transparent 70%),
+    radial-gradient(circle, rgba(236, 235, 230, 0.07) 1px, transparent 1.3px) 0 0 / 32px 32px,
+    var(--night);
+  -webkit-font-smoothing: antialiased;
+}
+.slidev-layout p {
+  margin: 0;
+}
+
+/* Le titre : une affirmation, en Fraunces. Son unique emphase (*mots*) est en italique,
+   prise dans un cadre d'autofocus jaune. */
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  margin: 0;
+  color: var(--text);
+}
+.slidev-layout h1 {
+  font-family: var(--serif);
+  font-size: var(--fs-head);
+  font-weight: 460;
+  font-variation-settings: 'opsz' 72, 'SOFT' 30;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  max-width: 1100px;
+}
+.slidev-layout h1 em,
+.af {
+  --b: var(--focus);
+  --l: 0.32em;
+  font-style: italic;
+  font-weight: 420;
+  padding: 0 0.16em 0.02em;
+  margin: 0 0.02em;
+  background:
+    linear-gradient(var(--b), var(--b)) left top / var(--l) 2px,
+    linear-gradient(var(--b), var(--b)) left top / 2px var(--l),
+    linear-gradient(var(--b), var(--b)) right top / var(--l) 2px,
+    linear-gradient(var(--b), var(--b)) right top / 2px var(--l),
+    linear-gradient(var(--b), var(--b)) left bottom / var(--l) 2px,
+    linear-gradient(var(--b), var(--b)) left bottom / 2px var(--l),
+    linear-gradient(var(--b), var(--b)) right bottom / var(--l) 2px,
+    linear-gradient(var(--b), var(--b)) right bottom / 2px var(--l);
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Le chapeau : la phrase juste sous le titre. */
+.slidev-layout h1 + p,
+.slidev-layout .lede {
+  margin-top: 14px;
+  font-size: var(--fs-lede);
+  line-height: 1.38;
+  color: var(--dim);
+  max-width: 940px;
+}
+
+/* La voix mono : sur-titres, étiquettes, identifiants. */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--faint);
+}
+.mono,
+.slidev-layout code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.c-vlm { color: var(--vlm); }
+.c-spec { color: var(--spec); }
+.c-truth { color: var(--truth); }
+.c-focus { color: var(--focus); }
+.c-dim { color: var(--dim); }
+.c-faint { color: var(--faint); }
+.small { font-size: var(--fs-small); color: var(--faint); line-height: 1.45; }
+
+/* Pastille de modèle : un point de couleur et un nom. */
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 8px;
+  vertical-align: 0.06em;
+  background: currentColor;
+}
+
+/* Mouvement : à l'ouverture, chaque bloc fait sa mise au point (flou vers net). */
+@keyframes focus-in {
+  from { opacity: 0; filter: blur(7px); transform: scale(1.012); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.slidev-layout.doc > *,
+.slidev-layout.closing > * {
+  animation: focus-in 0.7s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+}
+.slidev-layout.doc > :nth-child(1), .slidev-layout.closing > :nth-child(1) { --d: 0.03s; }
+.slidev-layout.doc > :nth-child(2), .slidev-layout.closing > :nth-child(2) { --d: 0.14s; }
+.slidev-layout.doc > :nth-child(3), .slidev-layout.closing > :nth-child(3) { --d: 0.26s; }
+.slidev-layout.doc > :nth-child(n + 4), .slidev-layout.closing > :nth-child(n + 4) { --d: 0.38s; }
+
+/* Un clic révèle un bloc : class="step" :class="{ on: $clicks >= n }" */
+.step {
+  opacity: 0;
+  filter: blur(5px);
+  transition:
+    opacity 0.35s var(--ease),
+    filter 0.45s var(--ease-out);
+}
+.step.on {
+  opacity: 1;
+  filter: none;
+}
+/* Ce qui n'est plus au centre de l'attention s'estompe. */
+.dimmed {
+  opacity: 0.32;
+  transition: opacity 0.35s var(--ease);
+}
+
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 280ms var(--ease);
+}
+.page-fade-enter-from,
+.page-fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slidev-layout.doc > *,
+  .slidev-layout.closing > * {
+    animation-name: fade-in;
+    animation-duration: 0.2s;
+    animation-delay: 0s;
+  }
+  .step { filter: none; }
+}
+
+/* Export PDF : chaque page montre son état final tout de suite. */
+.is-print *,
+.is-print *::before,
+.is-print *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* Annexes : texte en colonnes. */
+.appx {
+  margin-top: 26px;
+  font-size: var(--fs-label);
+  line-height: 1.45;
+  color: var(--dim);
+}
+.appx.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 56px;
+}
+.appx h3 {
+  font-family: var(--mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--focus);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  margin: 0 0 8px;
+}
+.appx * + h3 { margin-top: 18px; }
+.appx p + p { margin-top: 8px; }
+.appx ul { margin: 0; padding-left: 1.1em; }
+.appx li + li { margin-top: 4px; }
+.appx strong { color: var(--text); font-weight: 500; }
+
+/* Slides de résultats : le graphique à gauche, les chiffres clés à droite. */
+.res {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 680px 1fr;
+  gap: 44px;
+}
+.res-legend { margin-bottom: 14px; }
+.res .axis-t { margin-top: 4px; padding-left: 40px; }
+.res .side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 30px;
+}
+
+/* Légende : une série en pointillés (YOLO-World lu comme détecteur de présence). */
+.c-spec-dash .dot {
+  background: rgba(90, 174, 234, 0.32);
+  outline: 1.2px dashed var(--spec);
+  outline-offset: -1px;
+}
+
+/* Sur la couverture et la fin, l'emphase reste d'un seul bloc. */
+.slidev-layout.cover h1 em,
+.slidev-layout.closing h1 em {
+  display: inline-block;
+}

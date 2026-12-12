@@ -9,6 +9,7 @@ How reliable are Vision-Language Models (VLMs) for visual information extraction
 | `paper/` | Typst source of the paper (`main.typ`) and bibliography (`refs.yml`) |
 | `review/` | Literature review: search log, source table, and the slides of the research question |
 | `experiments/` | Code, configs and results of the experiment |
+| `slides/` | Slidev presentation of the paper (French, 13 min): `cd slides && npm install && npm run dev` |
 
 ## Build the paper
 
