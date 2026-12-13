@@ -1,6 +1,5 @@
 ---
 appendix: true
-eyebrow: Résultats complets
 ---
 
 # Tous les *chiffres*

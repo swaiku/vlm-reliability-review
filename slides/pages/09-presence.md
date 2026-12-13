@@ -1,6 +1,4 @@
 ---
-part: 4
-eyebrow: Présence
 clicks: 2
 ---
 

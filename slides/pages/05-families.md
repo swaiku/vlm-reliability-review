@@ -1,6 +1,4 @@
 ---
-part: 1
-eyebrow: Deux familles
 clicks: 2
 ---
 

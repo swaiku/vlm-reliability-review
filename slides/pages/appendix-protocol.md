@@ -1,6 +1,5 @@
 ---
 appendix: true
-eyebrow: Protocole
 ---
 
 # Prompts et *seuils*

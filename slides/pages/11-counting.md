@@ -1,6 +1,4 @@
 ---
-part: 4
-eyebrow: Comptage
 clicks: 2
 ---
 

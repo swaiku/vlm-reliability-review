@@ -15,7 +15,6 @@ const cards = [
   <div class="cards">
     <div v-for="(c, i) in cards" :key="c.k" class="card step" :class="{ on: step >= i + 1 }">
       <div class="top">
-        <span class="eyebrow">0{{ i + 1 }}</span>
         <span class="name">{{ c.name }}</span>
       </div>
       <svg viewBox="0 0 300 150" class="scene" aria-hidden="true">
@@ -68,7 +67,6 @@ const cards = [
   gap: 12px;
   margin-bottom: 14px;
 }
-.top .eyebrow { color: var(--focus); }
 .name {
   font-family: var(--serif);
   font-size: 28px;

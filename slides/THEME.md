@@ -1,6 +1,6 @@
-# Le thème « Viseur »
+# Le thème
 
-L'écran d'un appareil photo, de nuit : fond sombre, trame de points, coins de viseur aux angles de la page, et un cadre d'autofocus jaune qui se pose sur ce qui compte.
+Un fond nuit uni, du texte clair, deux polices, et quatre couleurs qui ont chacune un sens. Pas de décor : chaque slide est un titre et ce qu'il faut regarder.
 
 ## Couleurs
 
@@ -8,7 +8,7 @@ Chaque couleur a un sens. Il n'y en a pas d'autre.
 
 | Nom | Valeur | Sens |
 |---|---|---|
-| `--focus` | `#f2cf3c` | jaune autofocus : l'emphase du titre, la partie en cours, ce qu'il faut regarder |
+| `--focus` | `#f2cf3c` | jaune : ce qu'il faut regarder (une cellule, un écart) |
 | `--vlm` | `#ff8a4c` | orange : le VLM (comme dans la figure du paper) |
 | `--spec` | `#5aaeea` | bleu : le modèle spécialisé |
 | `--truth` | `#49d17d` | vert : la vérité terrain (COCO) |
@@ -18,9 +18,9 @@ Ne jamais utiliser l'orange ou le bleu pour décorer : ils désignent toujours u
 
 ## Typographie
 
-- **Titres** : Fraunces (serif). Le titre est simple : il dit le sujet de la slide. Son unique emphase, écrite `*entre étoiles*`, passe en italique dans un cadre d'autofocus. Le message de la slide va en petit tout en bas, dans `<Takeaway>`.
+- **Titres** : Fraunces (serif). Le titre est simple : il dit le sujet de la slide. Son unique emphase, écrite `*entre étoiles*`, passe en italique. Le message de la slide va en petit tout en bas, dans `<Takeaway>`.
 - **Texte** : IBM Plex Sans.
-- **Étiquettes et sorties de modèle** : JetBrains Mono, en capitales espacées pour les sur-titres.
+- **Sorties de modèle et code** : JetBrains Mono, seulement pour ce qui est du code ou une sortie brute. Les étiquettes sont en IBM Plex Sans.
 
 Les polices sont locales (paquets `@fontsource`, licence SIL OFL).
 
@@ -30,8 +30,6 @@ Un fichier dans `pages/`, listé dans `slides.md` avec une ligne `src:`.
 
 ```md
 ---
-part: 4            # 1 Contexte, 2 Revue, 3 Expérience, 4 Résultats, 5 Bilan
-eyebrow: Présence  # optionnel, après le nom de la partie
 clicks: 2
 ---
 
@@ -49,7 +47,7 @@ Ce qu'il faut dire. [click] Ce qu'il faut dire au clic.
 -->
 ```
 
-Une annexe met `appendix: true` : pas d'échelle, numéro A1, A2...
+Une annexe met `appendix: true` : numéro A1, A2...
 
 ## Briques
 
@@ -60,8 +58,7 @@ Une annexe met `appendix: true` : pas d'échelle, numéro A1, A2...
 | `Takeaway` | le message de la slide, en petit tout en bas |
 | `Callout` | un encadré à retenir dans le corps de la slide |
 | `Legend` | la légende des modèles |
-| `Viewfinder` | l'art de la couverture et de la fin |
 
 ## Mouvement
 
-À l'ouverture, chaque bloc fait sa mise au point (flou vers net). Un clic révèle un bloc de la même façon. À l'export PDF, chaque page montre son état final.
+Un clic révèle un bloc par un fondu. À l'export PDF, chaque page montre son état final.

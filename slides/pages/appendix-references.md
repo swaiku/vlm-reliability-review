@@ -1,6 +1,5 @@
 ---
 appendix: true
-eyebrow: Références
 ---
 
 # *Références*

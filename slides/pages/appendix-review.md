@@ -1,6 +1,5 @@
 ---
 appendix: true
-eyebrow: Méthode de la revue
 ---
 
 # Méthode de la *revue*

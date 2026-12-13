@@ -75,8 +75,8 @@ defineProps<{ step: number }>()
   border-radius: 8px;
   padding: 12px 16px 13px;
 }
-.node.vlm { border-left: 3px solid var(--vlm); }
-.node.spec { border-left: 3px solid var(--spec); }
+.node.vlm { border-color: var(--vlm); background: var(--vlm-soft); }
+.node.spec { border-color: var(--spec); background: var(--spec-soft); }
 .node.out { border: 1px solid var(--focus); background: var(--focus-soft); }
 .t {
   margin-top: 4px;

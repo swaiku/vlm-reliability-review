@@ -15,13 +15,11 @@ defaults:
 layout: cover
 ---
 
-<p class="eyebrow">Revue de la littérature et expérience</p>
-
 <h1>Quelle est la <em>fiabilité</em> des modèles vision-langage (VLM) pour l'extraction d'informations visuelles ?</h1>
 
 <p>Présence, localisation et comptage d'objets, face à des modèles spécialisés.</p>
 
-<p class="eyebrow cover-team">Jérémy Prin / Raul Santos Barreira</p>
+<p class="cover-team">Jérémy Prin et Raul Santos Barreira</p>
 
 <!--
 Temps visé 0:20.

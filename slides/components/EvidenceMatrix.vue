@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Slide 6 : le tableau 1 du paper. Ce que la revue a trouvé, par tâche et par question.
 //   step 0  le tableau
-//   step 1  le cadre d'autofocus sur le trou que notre expérience vise : présence x spécialiste
+//   step 1  le cadre jaune sur le trou que notre expérience vise : présence x spécialiste
 defineProps<{ step: number }>()
 
 type L = 'found' | 'limited' | 'none'
@@ -49,12 +49,10 @@ const word: Record<L, string> = { found: 'Trouvé', limited: 'Limité', none: 'A
   gap: 8px;
 }
 .ch {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--faint);
-  line-height: 1.4;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--dim);
+  line-height: 1.3;
   padding: 0 4px 8px;
   align-self: end;
 }
@@ -87,49 +85,27 @@ const word: Record<L, string> = { found: 'Trouvé', limited: 'Limité', none: 'A
 }
 .mk.found, .found .mk { background: var(--text); }
 .mk.limited, .limited .mk { background: linear-gradient(90deg, var(--text) 50%, transparent 50%); border: 1.5px solid var(--text); box-sizing: border-box; }
-.mk.none, .none .mk { border: 1.5px dashed var(--faint); box-sizing: border-box; }
+.mk.none, .none .mk { border: 1.5px dashed var(--dim); box-sizing: border-box; }
 .found { color: var(--text); }
 .limited { color: var(--dim); }
-.none { color: var(--faint); background: transparent; border-style: dashed; }
+.none { color: var(--dim); background: transparent; border-style: dashed; }
 .cell.quiet {
   opacity: 0.35;
 }
 .cell.target {
   color: var(--focus);
-  border-color: transparent;
+  border: 2px solid var(--focus);
   background: var(--focus-soft);
-  animation: lockin 0.6s var(--ease-out) both;
 }
 .cell.target .mk {
   border-color: var(--focus);
-}
-.cell.target::before {
-  content: '';
-  position: absolute;
-  inset: -7px;
-  --b: var(--focus);
-  --l: 18px;
-  background:
-    linear-gradient(var(--b), var(--b)) left top / var(--l) 2.5px,
-    linear-gradient(var(--b), var(--b)) left top / 2.5px var(--l),
-    linear-gradient(var(--b), var(--b)) right top / var(--l) 2.5px,
-    linear-gradient(var(--b), var(--b)) right top / 2.5px var(--l),
-    linear-gradient(var(--b), var(--b)) left bottom / var(--l) 2.5px,
-    linear-gradient(var(--b), var(--b)) left bottom / 2.5px var(--l),
-    linear-gradient(var(--b), var(--b)) right bottom / var(--l) 2.5px,
-    linear-gradient(var(--b), var(--b)) right bottom / 2.5px var(--l);
-  background-repeat: no-repeat;
-}
-@keyframes lockin {
-  0% { transform: scale(1.12); }
-  100% { transform: none; }
 }
 .key {
   margin-top: 22px;
   display: flex;
   gap: 28px;
   font-size: 14.5px;
-  color: var(--faint);
+  color: var(--dim);
 }
 .key span {
   display: flex;
