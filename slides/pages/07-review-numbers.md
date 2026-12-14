@@ -7,7 +7,7 @@ clicks: 4
 <ReviewStats :step="$clicks" />
 
 <div class="step review-call" :class="{ on: $clicks >= 4 }">
-  <Callout tag="Et le prompt compte">Avec un meilleur prompt, GPT-4o passe de 17,7 à <em>60,6 AP50</em> en détection.<span class="small-print">Le détecteur spécialisé Co-DETR atteint 91,3 sur le même test.</span></Callout>
+  <Callout tag="Et le prompt compte">Avec un meilleur prompt, GPT-4o passe de 17,7 à <em>60,6 AP50</em>.<span class="small-print">Le détecteur spécialisé Co-DETR atteint 91,3 sur le même test.</span></Callout>
 </div>
 
 <style>

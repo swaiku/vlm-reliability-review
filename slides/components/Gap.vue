@@ -12,7 +12,7 @@ const tasks = [
   },
   {
     name: 'Localisation',
-    has: 'Des comparaisons avec des détecteurs, mais avec des VLM fermés ou anciens, et en AP.',
+    has: 'Des comparaisons avec des détecteurs, mais avec des VLM fermés ou anciens.',
     miss: 'Aucun VLM récent et ouvert face à un détecteur, à un point de fonctionnement fixe.',
   },
   {
@@ -25,7 +25,7 @@ const choices = [
   ['Mêmes images', '500 photos COCO, les mêmes pour tous'],
   ['VLM récent et ouvert', 'Qwen3.8-27B'],
   ['Un spécialiste par tâche', 'SigLIP 2, YOLO-World, CountGD++'],
-  ['Même point de comparaison', 'F1 à un seuil fixe, pas d\'AP'],
+  ['Même point de comparaison', 'F1 à un seuil fixe'],
 ]
 </script>
 
