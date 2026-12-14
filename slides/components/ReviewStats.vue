@@ -14,7 +14,7 @@ defineProps<{ step: number }>()
     <div class="col step" :class="{ on: step >= 2 }">
       <div class="eyebrow">Localisation / Roboflow100-VL</div>
       <div class="big"><span class="c-spec">15,7</span><i>vs</i><span class="c-vlm">5,6</span><small>mAP</small></div>
-      <p><b>Grounding DINO</b> contre <b>Qwen2.5-VL 72B</b>, sans entraînement, sur 100 jeux hors des domaines habituels.</p>
+      <p><b>Grounding DINO</b> contre <b>Qwen2.5-VL 72B</b>, sur 100 jeux hors des domaines habituels.</p>
     </div>
     <div class="col step" :class="{ on: step >= 3 }">
       <div class="eyebrow">Comptage / HoloCount</div>
