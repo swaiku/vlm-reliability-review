@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Slide 2 : la figure 1 du paper, avec les réponses brutes du VLM à côté.
 //   step 0  l'image et sa légende
-//   step 1  le sac à dos : « Yes », « 2 », deux boîtes ; YOLO-World n'en garde qu'une
+//   step 1  le sac à dos : « Yes », « 2 », deux boîtes
 //   step 2  le gant de baseball, absent : « No », « 0 »... et une boîte quand même
 //   step 3  le cadre d'autofocus se pose sur cette boîte, avec une loupe
 // Les coordonnées sont celles de l'image (1280 x 718).
@@ -16,7 +16,6 @@ defineProps<{ step: number }>()
         <svg viewBox="0 0 1280 718" class="ov">
           <g class="hl" :class="{ on: step === 1 }">
             <text x="470" y="62" class="t vlm">VLM : 2 boîtes</text>
-            <text x="1080" y="230" class="t spec" text-anchor="end">YOLO-World : 1 boîte</text>
           </g>
           <g class="af" :class="{ on: step >= 3 }">
             <path d="M628 418 v-22 h22 M700 396 h22 v22 M722 476 v22 h-22 M650 498 h-22 v-22" />
@@ -30,7 +29,6 @@ defineProps<{ step: number }>()
       <div class="legend">
         <span class="c-truth"><i class="dot" />Vérité terrain (COCO)</span>
         <span class="c-vlm"><i class="dot" />VLM</span>
-        <span class="c-spec"><i class="dot" />YOLO-World</span>
       </div>
     </div>
 
@@ -90,7 +88,6 @@ defineProps<{ step: number }>()
   stroke-width: 7px;
 }
 .t.vlm { fill: var(--vlm); }
-.t.spec { fill: var(--spec); }
 .t.focus { fill: var(--focus); }
 .hl,
 .af {
@@ -156,7 +153,6 @@ defineProps<{ step: number }>()
 .legend .dot { color: inherit; }
 .c-truth .dot { background: var(--truth); }
 .c-vlm .dot { background: var(--vlm); }
-.c-spec .dot { background: var(--spec); }
 
 .answers {
   display: flex;
